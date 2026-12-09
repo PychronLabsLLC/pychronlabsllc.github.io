@@ -98,3 +98,12 @@ footer .links a:hover{color:var(--accent)}
   .gallery,.gallery.g3{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* screenshot frames: dark plum window so light app screenshots stand off the cream page */
+.shot{border:0;padding:22px 8px 8px;background:var(--plum-deep);position:relative;box-shadow:0 14px 32px -14px rgba(42,20,50,.45);margin:-6px -6px 20px}
+.shot:before{content:"";position:absolute;top:8px;left:10px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:11px 0 0 rgba(239,232,218,.35),22px 0 0 rgba(239,232,218,.35)}
+.shot img{border-radius:3px}
+.gallery figure,section:nth-of-type(even) .gallery figure{background:var(--plum-deep);border-color:var(--plum-deep);padding:22px 8px 6px;position:relative;box-shadow:0 14px 32px -14px rgba(42,20,50,.45)}
+.gallery figure:before{content:"";position:absolute;top:8px;left:10px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:11px 0 0 rgba(239,232,218,.35),22px 0 0 rgba(239,232,218,.35)}
+.gallery img{border-radius:3px}
+.gallery figcaption{color:rgba(239,232,218,.8);padding:10px 6px 6px}
