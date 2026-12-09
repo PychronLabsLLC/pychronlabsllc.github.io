@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.png">
 </head>
 <body>
 
@@ -90,52 +91,110 @@
           <div class="tags" style="margin-top:20px"><span>Python</span><span>Qt</span><span>Ar-Ar</span><span>instrument control</span></div>
         </div>
       </article>
+    </div>
 
-      <article class="card">
-        <a class="shot" href="img/nobion-extraction-line.jpg"><img src="img/nobion-extraction-line.jpg" alt="Nobion extraction-line canvas showing valves, pipettes, getters, pumps and live pressure gauges, running in simulation" loading="lazy" width="1400" height="837"></a>
-        <div class="kind">In development · C++20</div>
-        <h3>Nobion</h3>
-        <p>A C++20 rewrite of Pychron. It drives extraction lines (valves, gauges, pumps) and mass spectrometers, runs automated experiment queues, and stores the results. Ships with a full simulator so a whole lab can run on a laptop.</p>
-        <ul class="points">
-          <li>Qt 6 app: extraction-line canvas, spectrometer and experiment windows, data browser</li>
-          <li>Ar-Ar reduction and figures: ideograms, spectra, isochrons, flux fitting</li>
-          <li>Embedded Python for extraction scripts; <code>elctl</code> command-line tool</li>
-        </ul>
-        <p class="note">Status: runs against the built-in simulator; not yet tested on real instruments.</p>
-        <div class="tags"><span>C++20</span><span>Qt 6</span><span>CMake</span><span>simulation</span></div>
-        <div class="links"><a href="https://github.com/PychronLabsLLC/nobion">Repository</a></div>
+    <div class="gallery g3" aria-label="Pychron screenshots">
+      <figure><a href="img/pychron-experiment.jpg"><img src="img/pychron-experiment.jpg" alt="Pychron pyExperiment window with an analysis queue and live isotope evolution plots" loading="lazy" width="1400" height="823"></a><figcaption>pyExperiment: a running queue with isotope evolutions</figcaption></figure>
+      <figure><a href="img/pychron-extraction-line.jpg"><img src="img/pychron-extraction-line.jpg" alt="Pychron pyValve extraction-line canvas with valves and gauges" loading="lazy" width="1024" height="997"></a><figcaption>pyValve: extraction-line control</figcaption></figure>
+      <figure><a href="img/pychron-spectrometer.jpg"><img src="img/pychron-spectrometer.jpg" alt="Pychron spectrometer scan window showing detector signals" loading="lazy" width="1400" height="657"></a><figcaption>Spectrometer scan</figcaption></figure>
+      <figure><a href="img/pychron-co2-laser.jpg"><img src="img/pychron-co2-laser.jpg" alt="Pychron CO2 laser control with camera view of the sample tray" loading="lazy" width="1400" height="783"></a><figcaption>pyCO2: laser control with machine vision</figcaption></figure>
+      <figure><a href="img/pychron-spectrum-isochron.jpg"><img src="img/pychron-spectrum-isochron.jpg" alt="Pychron age spectrum and inverse isochron plots" loading="lazy" width="1026" height="847"></a><figcaption>pyCrunch: age spectrum and isochron</figcaption></figure>
+      <figure><a href="img/pychron-flux-gradient.jpg"><img src="img/pychron-flux-gradient.jpg" alt="Pychron flux gradient plot fitting J across an irradiation tray" loading="lazy" width="1397" height="945"></a><figcaption>Flux gradient: fitting J across an irradiation position</figcaption></figure>
+    </div>
+
+    <div class="grid" style="margin-top:28px">
+      <article class="card feature">
+        <div>
+          <a class="shot" href="img/nobion-extraction-line.jpg"><img src="img/nobion-extraction-line.jpg" alt="Nobion extraction-line canvas showing valves, pipettes, getters, pumps and live pressure gauges, running in simulation" loading="lazy" width="1400" height="837"></a>
+          <div class="kind">In development · C++20</div>
+          <h3>Nobion</h3>
+          <p>A C++20 rewrite of Pychron as one native Qt app with a signed installer. It drives extraction lines and mass spectrometers, runs automated experiment queues, reduces the data and publishes it. A full simulator lets a whole lab run on a laptop, on a virtual clock: a 50-minute queue finishes in about a minute.</p>
+          <p class="note">Status: runs against the built-in simulator; not yet tested on real instruments.</p>
+          <div class="tags"><span>C++20</span><span>Qt 6</span><span>CMake</span><span>embedded Python</span><span>simulation</span></div>
+          <div class="links"><a href="https://github.com/PychronLabsLLC/nobion">Repository</a></div>
+        </div>
+        <div>
+          <div class="kind">Run the lab</div>
+          <ul class="points">
+            <li>ISA-style extraction-line canvas with valve faceplates and gauge history</li>
+            <li>Measurement plans and step-heat templates; queue validation, and conversion of legacy scripts</li>
+            <li>Queue holds and resumes when a device stops answering; a safe-state script runs on failure</li>
+            <li><code>elctl init</code> guided setup, <code>sim serve</code> and a simulated laser tray</li>
+          </ul>
+          <div class="kind">Reduce and publish</div>
+          <ul class="points">
+            <li>Data browser with cached ages; ideogram, spectrum and isochron figures with PDF/SVG export</li>
+            <li>Flux fitting with plane, bowl, neighbour and mean models</li>
+            <li>Numbered data releases with embargoes; Schaen et al. (2021) export and EarthBank upload</li>
+            <li><code>elctl import</code> migrates existing Pychron data</li>
+          </ul>
+          <div class="kind">Operate</div>
+          <ul class="points">
+            <li>Email notifications, Grafana/Prometheus dashboards, crash reports and a flight recorder</li>
+          </ul>
+        </div>
       </article>
+    </div>
 
-      <article class="card">
-        <a class="shot" href="img/samples-irradiation.jpg"><img src="img/samples-irradiation.jpg" alt="Sample Management irradiation view: a 20-position ring disk with loaded positions and monitors highlighted" loading="lazy" width="1400" height="875"></a>
-        <div class="kind">Web app · TypeScript</div>
-        <h3>Sample Management</h3>
-        <p>A multi-lab sample management system for analytical labs: researchers submit requests through a portal, staff review and quote them, and every sample is tracked from arrival to result.</p>
-        <ul class="points">
-          <li>Submission portal, request review and quoting</li>
-          <li>Sample registry with chain of custody</li>
-          <li>Method packs, holders and batches; an Ar-Ar irradiation module</li>
-        </ul>
-        <div class="tags"><span>TypeScript</span><span>React</span><span>PostgreSQL</span><span>Firebase Auth</span></div>
-        <div class="links"><span class="note">Private repository</span></div>
+    <div class="gallery g3" aria-label="Nobion screenshots">
+      <figure><a href="img/nobion-queue-running.jpg"><img src="img/nobion-queue-running.jpg" alt="Nobion experiment window with a queue running in simulation" loading="lazy" width="1400" height="933"></a><figcaption>Experiment queue running on the simulator</figcaption></figure>
+      <figure><a href="img/nobion-data-browser.jpg"><img src="img/nobion-data-browser.jpg" alt="Nobion data browser listing analyses with cached ages" loading="lazy" width="1400" height="933"></a><figcaption>Data browser with cached ages</figcaption></figure>
+      <figure><a href="img/nobion-spectrum-isochron.jpg"><img src="img/nobion-spectrum-isochron.jpg" alt="Nobion age spectrum and inverse isochron for one sample, with plateau and isochron ages" loading="lazy" width="1400" height="933"></a><figcaption>Age spectrum and isochron</figcaption></figure>
+    </div>
+
+    <div class="grid" style="margin-top:28px">
+      <article class="card feature">
+        <div>
+          <a class="shot" href="img/samples-irradiation.jpg"><img src="img/samples-irradiation.jpg" alt="Sample Management irradiation view: a 20-position ring disk with loaded positions and monitors highlighted" loading="lazy" width="1400" height="875"></a>
+          <div class="kind">Web app · TypeScript</div>
+          <h3>Sample Management</h3>
+          <p>A multi-lab sample management system for analytical labs. Researchers submit requests through a portal, staff review and quote them, and every sample is tracked from arrival to result. Each lab gets its own database schema.</p>
+          <div class="tags"><span>TypeScript</span><span>React</span><span>PostgreSQL</span><span>Connect/protobuf</span><span>Firebase Auth</span></div>
+          <div class="links"><span class="note">Private repository</span></div>
+        </div>
+        <div>
+          <div class="kind">Requests and projects</div>
+          <ul class="points">
+            <li>Project review: accept, request changes or decline, and a "view as customer" mode</li>
+            <li>Sample sheets uploaded as CSV or XLSX, with IGSN, lithology and coordinates</li>
+          </ul>
+          <div class="kind">Samples in the lab</div>
+          <ul class="points">
+            <li>Turnaround board: received, in prep, ready, analyzed, reduced</li>
+            <li>Storage locations, a scan view and an activity log</li>
+          </ul>
+          <div class="kind">Ar-Ar</div>
+          <ul class="points">
+            <li>Irradiation planner on ring-disk holders, with flux monitor positions</li>
+            <li>Radiation inventory with surveys, hot/cooling status and PDF/CSV export</li>
+          </ul>
+          <div class="kind">Billing</div>
+          <ul class="points">
+            <li>Quotes, invoices, customers and a price list</li>
+          </ul>
+        </div>
       </article>
+    </div>
 
-      <article class="card">
+    <div class="gallery g2" aria-label="Sample Management screenshots">
+      <figure><a href="img/samples-project-detail.jpg"><img src="img/samples-project-detail.jpg" alt="Sample Management project detail with review actions and the sample sheet" loading="lazy" width="1400" height="875"></a><figcaption>Project review and sample sheet</figcaption></figure>
+      <figure><a href="img/samples-turnaround.jpg"><img src="img/samples-turnaround.jpg" alt="Sample Management turnaround dashboard grouped by stage" loading="lazy" width="1400" height="875"></a><figcaption>Turnaround by stage</figcaption></figure>
+      <figure><a href="img/samples-list.jpg"><img src="img/samples-list.jpg" alt="Sample Management samples table with material, project, storage location and state" loading="lazy" width="1400" height="875"></a><figcaption>Sample registry with storage locations and state</figcaption></figure>
+      <figure><a href="img/samples-radiation.jpg"><img src="img/samples-radiation.jpg" alt="Sample Management radiation inventory with survey status" loading="lazy" width="1400" height="875"></a><figcaption>Radiation inventory</figcaption></figure>
+    </div>
+
+    <div class="grid" style="margin-top:28px">
+      <article class="card" style="grid-column:1/-1">
         <div class="kind">Instrument interface · C#</div>
         <h3>Qtegra Remote Control</h3>
         <p>A remote control server that runs inside Thermo Scientific's Qtegra software, so outside programs like Mass Spec and Pychron can drive Argus VI and other Thermo mass spectrometers. It listens for plain ASCII commands over TCP or UDP, runs them through the Qtegra core, and returns the result.</p>
         <div class="tags"><span>C#</span><span>TCP/UDP</span><span>Thermo Argus VI</span></div>
         <div class="links"><a href="https://github.com/NMGRL/qtegra">Repository</a></div>
       </article>
-
-    </div>
-
-    <div class="gallery" aria-label="Screenshots">
-      <figure><a href="img/nobion-spectrum-isochron.jpg"><img src="img/nobion-spectrum-isochron.jpg" alt="Nobion age spectrum and inverse isochron for one sample, with plateau and isochron ages" loading="lazy" width="1400" height="933"></a><figcaption>Nobion: age spectrum and isochron from the Ar-Ar domain</figcaption></figure>
-      <figure><a href="img/samples-list.jpg"><img src="img/samples-list.jpg" alt="Sample Management samples table with material, project, storage location and state" loading="lazy" width="1400" height="875"></a><figcaption>Sample Management: the sample registry, with storage locations and state</figcaption></figure>
     </div>
   </div>
 </section>
+
 
 <section id="data">
   <div class="wrap">

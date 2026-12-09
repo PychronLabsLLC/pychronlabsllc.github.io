@@ -81,3 +81,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 .gallery img{display:block;width:100%;height:auto;border-radius:8px}
 .gallery figcaption{font-size:14px;color:var(--muted);padding:10px 6px 4px}
 @media (max-width:760px){.gallery{grid-template-columns:minmax(0,1fr)}}
+.gallery.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery.g3 img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.gallery.g2 img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.card.feature .kind+ul.points{margin-bottom:14px}
+.card.feature ul.points+.kind{margin-top:6px}
+@media (max-width:980px){.gallery.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.gallery.g3{grid-template-columns:minmax(0,1fr)}}
