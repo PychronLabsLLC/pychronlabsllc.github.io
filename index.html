@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pychron Labs LLC · Software for geochronology and geoscience data</title>
+<meta name="claude:search" content="A one-page portfolio website for a small software company. It presents lab software, geoscience data systems and workshop projects as cards in a dark theme with an orange accent and an age-spectrum graphic. Also a GitHub Pages landing page.">
+<meta name="description" content="Pychron Labs LLC builds open-source software for noble gas geochronology labs and data infrastructure for the geosciences: Pychron, Nobion, Ocotillo, Weaver and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><b>&#9670;</b> pychron labs llc</a>
+  <ul>
+    <li><a href="#lab">Lab software</a></li>
+    <li><a href="#data">Geoscience data</a></li>
+    <li><a href="#workshop">Workshop</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <!-- decorative Ar-Ar step-heating age spectrum -->
+  <svg class="spectrum" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="rgba(242,165,65,.12)" stroke="#f2a541" stroke-width="1.5">
+      <rect x="0"    y="20"  width="70"  height="60"/>
+      <rect x="70"   y="80"  width="90"  height="40"/>
+      <rect x="160"  y="104" width="150" height="22"/>
+      <rect x="310"  y="110" width="210" height="16"/>
+      <rect x="520"  y="112" width="260" height="14"/>
+      <rect x="780"  y="109" width="190" height="18"/>
+      <rect x="970"  y="106" width="130" height="24"/>
+      <rect x="1100" y="92"  width="100" height="44"/>
+    </g>
+    <line x1="0" y1="119" x2="1200" y2="119" stroke="#5cc8c2" stroke-dasharray="6 6" stroke-width="1"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">Jake Ross · Pychron Labs LLC</div>
+    <h1>Software for the lab, the field, and <em>the data in between</em>.</h1>
+    <p class="lede">Instrument control and data reduction for noble gas geochronology labs, and the data systems that put New Mexico's geology and water records online. Built in the open where possible.</p>
+    <div class="cta">
+      <a class="btn primary" href="#lab">See the work</a>
+      <a class="btn" href="https://github.com/PychronLabsLLC">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="lab">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>Lab software</h2></div>
+    <p class="sec-intro">Tools that run Ar-Ar and noble gas mass spectrometry labs: driving extraction lines and spectrometers, running automated experiments, reducing the data, and tracking the samples that go through it all.</p>
+
+    <div class="grid">
+
+      <article class="card feature">
+        <div>
+          <div class="kind">Flagship · open source · Python</div>
+          <h3>Pychron</h3>
+          <p>An open-source platform for noble gas mass spectrometry: data acquisition, experiment control and data reduction. Developed at the New Mexico Geochronology Research Laboratory (New Mexico Tech) for Ar-Ar geochronology and thermochronology.</p>
+          <ul class="points">
+            <li><b>pyExperiment</b> builds and runs automated analysis queues</li>
+            <li><b>pyCrunch</b> reduces, inspects and exports Ar-Ar data products</li>
+            <li><b>pyValve</b> and <b>pyLaser</b> control extraction lines and lasers</li>
+            <li>DVC-backed data repositories and mass spectrometer integration</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/NMGRL/pychron">Repository</a>
+            <a href="https://pychron.readthedocs.io/">Documentation</a>
+            <a href="https://doi.org/10.5281/zenodo.3237834">Zenodo DOI</a>
+          </div>
+        </div>
+        <div>
+          <div class="kind">Used by labs including</div>
+          <ul class="labs">
+            <li>NM Geochronology Research Lab</li>
+            <li>University of Manitoba</li>
+            <li>WiscAr, U. Wisconsin</li>
+            <li>USGS Denver</li>
+            <li>Lamont-Doherty Earth Obs.</li>
+            <li>USGS Menlo Park</li>
+            <li>NASA Goddard</li>
+            <li>University of Arizona</li>
+          </ul>
+          <div class="tags" style="margin-top:20px"><span>Python</span><span>Qt</span><span>Ar-Ar</span><span>instrument control</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="img/nobion-extraction-line.jpg"><img src="img/nobion-extraction-line.jpg" alt="Nobion extraction-line canvas showing valves, pipettes, getters, pumps and live pressure gauges, running in simulation" loading="lazy" width="1400" height="837"></a>
+        <div class="kind">In development · C++20</div>
+        <h3>Nobion</h3>
+        <p>A C++20 rewrite of Pychron. It drives extraction lines (valves, gauges, pumps) and mass spectrometers, runs automated experiment queues, and stores the results. Ships with a full simulator so a whole lab can run on a laptop.</p>
+        <ul class="points">
+          <li>Qt 6 app: extraction-line canvas, spectrometer and experiment windows, data browser</li>
+          <li>Ar-Ar reduction and figures: ideograms, spectra, isochrons, flux fitting</li>
+          <li>Embedded Python for extraction scripts; <code>elctl</code> command-line tool</li>
+        </ul>
+        <p class="note">Status: runs against the built-in simulator; not yet tested on real instruments.</p>
+        <div class="tags"><span>C++20</span><span>Qt 6</span><span>CMake</span><span>simulation</span></div>
+        <div class="links"><a href="https://github.com/PychronLabsLLC/nobion">Repository</a></div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="img/samples-irradiation.jpg"><img src="img/samples-irradiation.jpg" alt="Sample Management irradiation view: a 20-position ring disk with loaded positions and monitors highlighted" loading="lazy" width="1400" height="875"></a>
+        <div class="kind">Web app · TypeScript</div>
+        <h3>Sample Management</h3>
+        <p>A multi-lab sample management system for analytical labs: researchers submit requests through a portal, staff review and quote them, and every sample is tracked from arrival to result.</p>
+        <ul class="points">
+          <li>Submission portal, request review and quoting</li>
+          <li>Sample registry with chain of custody</li>
+          <li>Method packs, holders and batches; an Ar-Ar irradiation module</li>
+        </ul>
+        <div class="tags"><span>TypeScript</span><span>React</span><span>PostgreSQL</span><span>Firebase Auth</span></div>
+        <div class="links"><span class="note">Private repository</span></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Instrument interface · C#</div>
+        <h3>Qtegra Remote Control</h3>
+        <p>A remote control server that runs inside Thermo Scientific's Qtegra software, so outside programs like Mass Spec and Pychron can drive Argus VI and other Thermo mass spectrometers. It listens for plain ASCII commands over TCP or UDP, runs them through the Qtegra core, and returns the result.</p>
+        <div class="tags"><span>C#</span><span>TCP/UDP</span><span>Thermo Argus VI</span></div>
+        <div class="links"><a href="https://github.com/NMGRL/qtegra">Repository</a></div>
+      </article>
+
+    </div>
+
+    <div class="gallery" aria-label="Screenshots">
+      <figure><a href="img/nobion-spectrum-isochron.jpg"><img src="img/nobion-spectrum-isochron.jpg" alt="Nobion age spectrum and inverse isochron for one sample, with plateau and isochron ages" loading="lazy" width="1400" height="933"></a><figcaption>Nobion: age spectrum and isochron from the Ar-Ar domain</figcaption></figure>
+      <figure><a href="img/samples-list.jpg"><img src="img/samples-list.jpg" alt="Sample Management samples table with material, project, storage location and state" loading="lazy" width="1400" height="875"></a><figcaption>Sample Management: the sample registry, with storage locations and state</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>Geoscience data</h2></div>
+    <p class="sec-intro">Data systems for the New Mexico Bureau of Geology and Mineral Resources and the New Mexico Water Data Initiative, built with the Data Integration Group.</p>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="kind">Data management · FastAPI + React</div>
+        <h3>Ocotillo</h3>
+        <p>The Bureau's data management system for geospatial sample and well data across New Mexico. A FastAPI and PostGIS backend serves REST and OGC API - Features endpoints; a React admin app handles day-to-day editing and maps.</p>
+        <ul class="points">
+          <li>OcotilloAPI: GeoJSON, filtering, role-based access, public and internal OGC endpoints</li>
+          <li>OcotilloUI: Refine.dev dashboard with MapLibre maps and Authentik sign-in</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>PostGIS</span><span>React</span><span>OGC API</span></div>
+        <div class="links">
+          <a href="https://github.com/DataIntegrationGroup/OcotilloAPI">API</a>
+          <a href="https://github.com/DataIntegrationGroup/OcotilloUI">UI</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Public web map · TypeScript</div>
+        <h3>Weaver</h3>
+        <p>Weaving together New Mexico water data: water levels, water quality and well records from state, local and federal monitoring networks, searchable in one map. It reads live from standards-based services (OGC API Features, SensorThings, ArcGIS REST, WFS) with no backend of its own.</p>
+        <div class="tags"><span>React</span><span>MapLibre</span><span>TanStack</span><span>OGC SensorThings</span></div>
+        <div class="links">
+          <a href="https://weaver.newmexicowaterdata.org/">Live site</a>
+          <a href="https://github.com/DataIntegrationGroup/NewWeaver">Repository</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Infrastructure · Terraform + GCP</div>
+        <h3>invenio-infra</h3>
+        <p>Infrastructure as code for running an InvenioRDM research data repository on Google Cloud for the Bureau. Terraform provisions the platform and the upstream Helm chart installs Invenio, with a custom site layer on top.</p>
+        <ul class="points">
+          <li>GKE Autopilot, Cloud SQL, Memorystore, Cloud Storage, managed HTTPS</li>
+          <li>Map search, full-text search, and "Ask the library" answers via Vertex AI</li>
+        </ul>
+        <div class="tags"><span>Terraform</span><span>Kubernetes</span><span>Helm</span><span>InvenioRDM</span></div>
+        <div class="links"><a href="https://github.com/DataIntegrationGroup/invenio-infra">Repository</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="workshop">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>Workshop</h2></div>
+    <p class="sec-intro">Projects outside the lab: lights, foam, motors, clay and wood.</p>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="kind">Desktop app · Electron</div>
+        <h3>Light Forest Studio</h3>
+        <p>A desktop editor for designing light shows on the Light Forest: 40 addressable pixel rods in the front yard. Build a timeline of effects, preview it in 3D, sync it to music, and export to xLights.</p>
+        <ul class="points">
+          <li>3D yard preview with a calibrated brightness curve</li>
+          <li>Beat and tempo analysis; music-driven effects that snap to bars</li>
+          <li>One-click xLights export, plus rod setup test sequences</li>
+        </ul>
+        <div class="tags"><span>TypeScript</span><span>Three.js</span><span>xLights</span><span>DDP / E1.31</span></div>
+        <div class="links"><a href="https://github.com/PychronLabsLLC/light-forest-studio">Repository</a></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">RC aircraft · build in progress</div>
+        <div class="ph">photo coming soon</div>
+        <h3>P-3 Orion, foam board scale build</h3>
+        <p>A roughly 1.4 m span P-3 Orion in packing-tape-skinned foam board with 3D-printed nacelles. Four live motors on ArduPilot, with scale nav and strobe lighting, a deployable flag and a multi-drop sonobuoy rack.</p>
+        <div class="tags"><span>ArduPilot</span><span>Matek H743</span><span>ELRS</span><span>3D printing</span></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">RC aircraft · project</div>
+        <div class="ph">photo coming soon</div>
+        <h3>100 mph plane</h3>
+        <p>Goal: a model plane that takes off, cruises at 100 mph and lands. The airframe is split into modules with defined interfaces, and the fuselage and wing are speed-tested on a car-mounted rig with onboard GPS, a pitot tube and cameras before the control surfaces go on.</p>
+        <div class="tags"><span>airframe design</span><span>avionics</span><span>RunCam</span></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Pottery</div>
+        <div class="ph">photos coming soon</div>
+        <h3>Pottery</h3>
+        <p>Work from the studio. Photos and descriptions coming soon.</p>
+        <div class="tags"><span>ceramics</span></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Woodworking</div>
+        <div class="ph">photos coming soon</div>
+        <h3>Woodworking</h3>
+        <p>Projects from the shop. Photos and descriptions coming soon.</p>
+        <div class="tags"><span>woodworking</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>© <span id="yr">2026</span> Pychron Labs LLC</div>
+    <div class="links" style="margin:0">
+      <a href="https://github.com/PychronLabsLLC">PychronLabsLLC</a>
+      <a href="https://github.com/NMGRL">NMGRL</a>
+      <a href="https://github.com/DataIntegrationGroup">DataIntegrationGroup</a>
+      <a href="https://github.com/jirhiker">jirhiker</a>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>
